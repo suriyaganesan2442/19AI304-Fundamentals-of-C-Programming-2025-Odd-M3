@@ -28,7 +28,29 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main(void)
+{
+    int n, bits[32], i = 0;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &n);
+
+    while (n > 0) {
+        bits[i++] = n % 2;
+        n /= 2;
+    }
+
+    printf("Binary: ");
+    while (i > 0)
+        printf("%d", bits[--i]);
+
+    return 0;
+}
 # Output:
+<img width="350" height="107" alt="Screenshot 2026-12-19 173021" src="https://github.com/user-attachments/assets/a02d1315-cce1-42db-88b2-649d8fdc296a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +89,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    int a[10][10], r, c, i, j, k, min, saddle = 0;
+
+    scanf("%d %d", &r, &c);
+
+    for (i = 0; i < r; i++)
+        for (j = 0; j < c; j++)
+            scanf("%d", &a[i][j]);
+
+    for (i = 0; i < r; i++) {
+        min = 0;
+
+        for (j = 1; j < c; j++)
+            if (a[i][j] < a[i][min])
+                min = j;
+
+        for (k = 0; k < r; k++)
+            if (a[k][min] > a[i][min])
+                break;
+
+        if (k == r) {
+            printf("Value: %d, Position: %d %d\n",
+                   a[i][min], i + 1, min + 1);
+            saddle = 1;
+        }
+    }
+
+    if (!saddle)
+        printf("No saddle point");
+
+    return 0;
+}
 # Output:
+<img width="297" height="311" alt="Screenshot 2026-12-19 173557" src="https://github.com/user-attachments/assets/98c7a9f6-cc55-4ce3-ba60-ebb74f39c695" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +160,24 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char s[100];
+    int i;
+
+    scanf("%99s", s);
+
+    for (i = strlen(s) - 1; i >= 0; i--)
+        printf("%c", s[i]);
+
+    return 0;
+}
 # Output:
+<img width="353" height="265" alt="Screenshot 2026-12-19 173754" src="https://github.com/user-attachments/assets/518727a2-8f38-4f05-8c04-d3c1c154fb9f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +211,32 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    char s[100];
+    int count[256] = {0};
+
+    scanf("%99s", s);
+
+    for (int i = 0; s[i] != '\0'; i++)
+        count[(unsigned char)s[i]]++;
+
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (count[(unsigned char)s[i]] > 0) {
+            printf("%c: %d\n", s[i], count[(unsigned char)s[i]]);
+            count[(unsigned char)s[i]] = 0;
+        }
+    }
+
+    return 0;
+}
 # Output:
+<img width="185" height="265" alt="Screenshot 2026-12-19 174234" src="https://github.com/user-attachments/assets/4affff80-e71b-410d-9232-3657cf378ec1" />
+<img width="208" height="257" alt="Screenshot 2026-12-19 174257" src="https://github.com/user-attachments/assets/f02fb4e6-155a-437d-af43-23eb5877b874" />
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +270,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char s[200], *word, *words[50];
+    int count = 0, duplicate;
+
+    fgets(s, sizeof(s), stdin);
+    word = strtok(s, " \n");
+
+    while (word != NULL) {
+        duplicate = 0;
+
+        for (int i = 0; i < count; i++)
+            if (strcmp(words[i], word) == 0)
+                duplicate = 1;
+
+        if (!duplicate)
+            words[count++] = word;
+
+        word = strtok(NULL, " \n");
+    }
+
+    for (int i = 0; i < count; i++)
+        printf("%s ", words[i]);
+
+    return 0;
+}
 # Output:
+<img width="371" height="177" alt="Screenshot 2026-12-19 174502" src="https://github.com/user-attachments/assets/7c8fcefb-7bf9-44bf-8ff1-d941cc809324" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
